@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUPP Liger – Grade 5 Entry Mock Test</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400&display=swap');
+
+  :root {
+    --gold: #E8A020;
+    --navy: #1A2E4A;
+    --sky: #4A90C4;
+    --mint: #E8F5F0;
+    --cream: #FDFAF5;
+    --ink: #1C1C1C;
+    --soft: #F0F4F8;
+    --correct: #2E7D52;
+    --wrong: #C0392B;
+    --border: #D0D8E4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 28px 32px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(232,160,32,0.12);
+  }
+  .logo-circle {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: var(--navy);
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-size: 18px; font-weight: 800; letter-spacing: 0.3px;
+  }
+  .header-text p {
+    font-size: 12px; opacity: 0.75; margin-top: 2px;
+  }
+
+  /* BANNER */
+  .banner {
+    background: linear-gradient(135deg, var(--sky) 0%, var(--navy) 100%);
+    color: white;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .banner-info { font-size: 13px; opacity: 0.9; }
+  .banner-info strong { display: block; font-size: 15px; font-weight: 800; }
+  .timer-box {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 18px;
+    text-align: center;
+  }
+  .timer-box .label { font-size: 11px; opacity: 0.8; }
+  .timer-box .time { font-size: 26px; font-weight: 800; font-family: monospace; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--soft);
+    padding: 10px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label { font-size: 12px; color: var(--navy); font-weight: 700; white-space: nowrap; }
+
+  /* MAIN */
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* SECTION TABS */
+  .section-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+  }
+  .tab-btn.done {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: white;
+  }
+
+  /* SECTION CARD */
+  .section-block { display: none; }
+  .section-block.visible { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .section-icon.english { background: #FFF3CD; }
+  .section-icon.math    { background: #D4EFDF; }
+  .section-icon.science { background: #D6EAF8; }
+  .section-icon.thinking{ background: #F5EEF8; }
+
+  .section-title { font-family: 'Lora', serif; font-size: 20px; font-weight: 600; color: var(--navy); }
+  .section-sub   { font-size: 12px; color: #888; margin-top: 2px; }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .q-card.answered { border-color: var(--sky); }
+
+  .q-number {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--sky);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .q-text em {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: #555;
+  }
+
+  /* PASSAGE */
+  .passage {
+    background: var(--mint);
+    border-left: 4px solid var(--sky);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #333;
+    margin-bottom: 18px;
+    font-family: 'Lora', serif;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--soft);
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .option-btn:hover { border-color: var(--sky); background: #EBF4FB; }
+  .option-btn.selected { border-color: var(--sky); background: #EBF4FB; color: var(--navy); }
+  .option-btn.correct  { border-color: var(--correct); background: #EAF7EF; color: var(--correct); }
+  .option-btn.wrong    { border-color: var(--wrong); background: #FDECEA; color: var(--wrong); }
+  .option-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .option-btn.selected .opt-letter { background: var(--sky); color: white; }
+  .option-btn.correct  .opt-letter { background: var(--correct); color: white; }
+  .option-btn.wrong    .opt-letter { background: var(--wrong); color: white; }
+
+  /* TEXT INPUT */
+  .text-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--soft);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .text-input:focus { border-color: var(--sky); background: white; }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: #EAF7EF; color: var(--correct); border: 1px solid #A9DFBF; }
+  .feedback.wrong-fb   { background: #FDECEA; color: var(--wrong);   border: 1px solid #F1948A; }
+
+  /* NAV BUTTONS */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    padding: 11px 24px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--sky); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: #d4911a; }
+  .btn-outline { background: white; color: var(--navy); border: 2px solid var(--navy); }
+  .btn-outline:hover { background: var(--soft); }
+
+  /* RESULTS */
+  #results-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    border: 6px solid var(--gold);
+  }
+  .score-num { font-size: 38px; font-weight: 800; color: white; }
+  .score-label { font-size: 12px; color: rgba(255,255,255,0.7); }
+  .results-title { font-family: 'Lora', serif; font-size: 24px; color: var(--navy); margin-bottom: 8px; }
+  .results-msg   { font-size: 14px; color: #666; margin-bottom: 28px; }
+  .subject-scores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto 28px;
+  }
+  .subj-score-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .subj-score-card .subj-name { font-size: 12px; font-weight: 700; color: #888; margin-bottom: 4px; }
+  .subj-score-card .subj-val  { font-size: 22px; font-weight: 800; color: var(--navy); }
+
+  /* WELCOME */
+  #welcome-screen { text-align: center; padding: 40px 20px; }
+  .welcome-title { font-family: 'Lora', serif; font-size: 26px; color: var(--navy); margin-bottom: 10px; }
+  .welcome-sub   { font-size: 14px; color: #666; margin-bottom: 28px; line-height: 1.6; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto 28px;
+  }
+  .info-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+  }
+  .info-card .ic-icon { font-size: 22px; margin-bottom: 6px; }
+  .info-card .ic-label { font-size: 11px; color: #888; font-weight: 700; text-transform: uppercase; }
+  .info-card .ic-val   { font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">L</div>
+  <div class="header-text">
+    <h1>AUPP Liger Leadership Academy</h1>
+    <p>Grade 5 Entry — Practice Mock Examination</p>
+  </div>
+</header>
+
+<div class="banner">
+  <div style="display:flex;gap:24px;flex-wrap:wrap;">
+    <div class="banner-info"><strong>Student Name</strong>Grade 4 Candidate</div>
+    <div class="banner-info"><strong>Level</strong>Grade 4 Review</div>
+    <div class="banner-info"><strong>Language</strong>English Only</div>
+  </div>
+  <div class="timer-box">
+    <div class="label">⏱ Time Remaining</div>
+    <div class="time" id="timer">60:00</div>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 40 answered</div>
+</div>
+
+<main>
+
+<!-- WELCOME -->
+<div id="welcome-screen">
+  <div class="welcome-title">📝 Welcome to Your Practice Test!</div>
+  <p class="welcome-sub">This mock exam is designed to help you prepare for Grade 5 entry at AUPP Liger Leadership Academy. Take your time, read carefully, and do your best!</p>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-icon">📖</div><div class="ic-label">English</div><div class="ic-val">10 Questions</div></div>
+    <div class="info-card"><div class="ic-icon">🔢</div><div class="ic-label">Mathematics</div><div class="ic-val">10 Questions</div></div>
+    <div class="info-card"><div class="ic-icon">🔬</div><div class="ic-label">Science</div><div class="ic-val">10 Questions</div></div>
+    <div class="info-card"><div class="ic-icon">🧠</div><div class="ic-label">Critical Thinking</div><div class="ic-val">10 Questions</div></div>
+  </div>
+  <div class="info-card" style="max-width:440px;margin:0 auto 28px;text-align:left;">
+    <div class="ic-icon">⏱</div>
+    <div class="ic-label">Total Time</div>
+    <div class="ic-val">60 Minutes &nbsp;•&nbsp; 40 Questions</div>
+  </div>
+  <button class="btn btn-gold" style="font-size:16px;padding:14px 36px;" onclick="startTest()">Start Exam →</button>
+</div>
+
+<!-- TEST CONTENT -->
+<div id="test-screen" style="display:none;">
+  <div class="section-tabs" id="sectionTabs">
+    <button class="tab-btn active" onclick="showSection(0)" id="tab0">📖 English</button>
+    <button class="tab-btn" onclick="showSection(1)" id="tab1">🔢 Math</button>
+    <button class="tab-btn" onclick="showSection(2)" id="tab2">🔬 Science</button>
+    <button class="tab-btn" onclick="showSection(3)" id="tab3">🧠 Thinking</button>
+  </div>
+
+  <!-- ENGLISH -->
+  <div class="section-block visible" id="section0">
+    <div class="section-header">
+      <div class="section-icon english">📖</div>
+      <div><div class="section-title">English Language Arts</div><div class="section-sub">Reading Comprehension · Grammar · Vocabulary — 10 Questions</div></div>
+    </div>
+
+    <div class="passage">
+      <strong>Read the passage and answer questions 1–4:</strong><br><br>
+      The Amazon Rainforest is one of the most important places on Earth. It covers a large part of South America and is home to millions of plants and animals. Scientists call it the "lungs of the Earth" because it produces a huge amount of the world's oxygen. The trees in the Amazon also absorb carbon dioxide, which helps slow down climate change.<br><br>
+      Many indigenous people have lived in the Amazon for thousands of years. They depend on the forest for food, medicine, and shelter. However, the rainforest is in danger. Every year, large areas are cut down for farming and logging. This is called deforestation. If deforestation continues, many species could become extinct and the climate of the whole planet could be affected.
+    </div>
+
+    <div class="q-card" id="qcard-0">
+      <div class="q-number">Question 1 of 40</div>
+      <div class="q-text">Why do scientists call the Amazon Rainforest the "lungs of the Earth"?</div>
+      <div class="options" id="opts-0">
+        <button class="option-btn" onclick="selectOption(0,'A','A')"><span class="opt-letter">A</span>Because it is very large and covers South America</button>
+        <button class="option-btn" onclick="selectOption(0,'B','B')"><span class="opt-letter">B</span>Because it produces a huge amount of the world's oxygen</button>
+        <button class="option-btn" onclick="selectOption(0,'C','C')"><span class="opt-letter">C</span>Because many animals live there</button>
+        <button class="option-btn" onclick="selectOption(0,'D','D')"><span class="opt-letter">D</span>Because people use it for farming</button>
+      </div>
+      <div class="feedback" id="fb-0"></div>
+    </div>
+
+    <div class="q-card" id="qcard-1">
+      <div class="q-number">Question 2 of 40</div>
+      <div class="q-text">What does the word <em>"deforestation"</em> mean in the passage?</div>
+      <div class="options" id="opts-1">
+        <button class="option-btn" onclick="selectOption(1,'A','C')"><span class="opt-letter">A</span>Planting more trees in the forest</button>
+        <button class="option-btn" onclick="selectOption(1,'B','C')"><span class="opt-letter">B</span>Protecting animals from danger</button>
+        <button class="option-btn" onclick="selectOption(1,'C','C')"><span class="opt-letter">C</span>Cutting down large areas of forest</button>
+        <button class="option-btn" onclick="selectOption(1,'D','C')"><span class="opt-letter">D</span>Moving to a new forest area</button>
+      </div>
+      <div class="feedback" id="fb-1"></div>
+    </div>
+
+    <div class="q-card" id="qcard-2">
+      <div class="q-number">Question 3 of 40</div>
+      <div class="q-text">According to the passage, which group of people has lived in the Amazon for thousands of years?</div>
+      <div class="options" id="opts-2">
+        <button class="option-btn" onclick="selectOption(2,'A','B')"><span class="opt-letter">A</span>Scientists</button>
+        <button class="option-btn" onclick="selectOption(2,'B','B')"><span class="opt-letter">B</span>Indigenous people</button>
+        <button class="option-btn" onclick="selectOption(2,'C','B')"><span class="opt-letter">C</span>Farmers</button>
+        <button class="option-btn" onclick="selectOption(2,'D','B')"><span class="opt-letter">D</span>Loggers</button>
+      </div>
+      <div class="feedback" id="fb-2"></div>
+    </div>
+
+    <div class="q-card" id="qcard-3">
+      <div class="q-number">Question 4 of 40</div>
+      <div class="q-text">What is the MAIN idea of this passage?</div>
+      <div class="options" id="opts-3">
+        <button class="option-btn" onclick="selectOption(3,'A','A')"><span class="opt-letter">A</span>The Amazon Rainforest is very important but is being threatened by deforestation</button>
+        <button class="option-btn" onclick="selectOption(3,'B','A')"><span class="opt-letter">B</span>Animals in the Amazon are becoming extinct</button>
+        <button class="option-btn" onclick="selectOption(3,'C','A')"><span class="opt-letter">C</span>Indigenous people grow food in the Amazon</button>
+        <button class="option-btn" onclick="selectOption(3,'D','A')"><span class="opt-letter">D</span>Scientists study the Amazon every year</button>
+      </div>
+      <div class="feedback" id="fb-3"></div>
+    </div>
+
+    <div class="q-card" id="qcard-4">
+      <div class="q-number">Question 5 of 40</div>
+      <div class="q-text">Choose the correct word to complete the sentence:<br><em>"She ___ her homework before dinner every day."</em></div>
+      <div class="options" id="opts-4">
+        <button class="option-btn" onclick="selectOption(4,'A','C')"><span class="opt-letter">A</span>did</button>
+        <button class="option-btn" onclick="selectOption(4,'B','C')"><span class="opt-letter">B</span>doing</button>
+        <button class="option-btn" onclick="selectOption(4,'C','C')"><span class="opt-letter">C</span>does</button>
+        <button class="option-btn" onclick="selectOption(4,'D','C')"><span class="opt-letter">D</span>done</button>
+      </div>
+      <div class="feedback" id="fb-4"></div>
+    </div>
+
+    <div class="q-card" id="qcard-5">
+      <div class="q-number">Question 6 of 40</div>
+      <div class="q-text">Which sentence is written correctly?</div>
+      <div class="options" id="opts-5">
+        <button class="option-btn" onclick="selectOption(5,'A','B')"><span class="opt-letter">A</span>The dog runed very fast in the park.</button>
+        <button class="option-btn" onclick="selectOption(5,'B','B')"><span class="opt-letter">B</span>The children played happily in the garden.</button>
+        <button class="option-btn" onclick="selectOption(5,'C','B')"><span class="opt-letter">C</span>She goed to school yesterday morning.</button>
+        <button class="option-btn" onclick="selectOption(5,'D','B')"><span class="opt-letter">D</span>They was eating lunch at noon.</button>
+      </div>
+      <div class="feedback" id="fb-5"></div>
+    </div>
+
+    <div class="q-card" id="qcard-6">
+      <div class="q-number">Question 7 of 40</div>
+      <div class="q-text">What does the word <em>"enormous"</em> mean?</div>
+      <div class="options" id="opts-6">
+        <button class="option-btn" onclick="selectOption(6,'A','D')"><span class="opt-letter">A</span>Very small</button>
+        <button class="option-btn" onclick="selectOption(6,'B','D')"><span class="opt-letter">B</span>Very loud</button>
+        <button class="option-btn" onclick="selectOption(6,'C','D')"><span class="opt-letter">C</span>Very colorful</button>
+        <button class="option-btn" onclick="selectOption(6,'D','D')"><span class="opt-letter">D</span>Very large</button>
+      </div>
+      <div class="feedback" id="fb-6"></div>
+    </div>
+
+    <div class="q-card" id="qcard-7">
+      <div class="q-number">Question 8 of 40</div>
+      <div class="q-text">Which word is a synonym for <em>"brave"</em>?</div>
+      <div class="options" id="opts-7">
+        <button class="option-btn" onclick="selectOption(7,'A','C')"><span class="opt-letter">A</span>Shy</button>
+        <button class="option-btn" onclick="selectOption(7,'B','C')"><span class="opt-letter">B</span>Frightened</button>
+        <button class="option-btn" onclick="selectOption(7,'C','C')"><span class="opt-letter">C</span>Courageous</button>
+        <button class="option-btn" onclick="selectOption(7,'D','C')"><span class="opt-letter">D</span>Weak</button>
+      </div>
+      <div class="feedback" id="fb-7"></div>
+    </div>
+
+    <div class="q-card" id="qcard-8">
+      <div class="q-number">Question 9 of 40</div>
+      <div class="q-text">Identify the <strong>noun</strong> in this sentence: <em>"The friendly teacher gave us a difficult test."</em></div>
+      <div class="options" id="opts-8">
+        <button class="option-btn" onclick="selectOption(8,'A','B')"><span class="opt-letter">A</span>friendly</button>
+        <button class="option-btn" onclick="selectOption(8,'B','B')"><span class="opt-letter">B</span>teacher</button>
+        <button class="option-btn" onclick="selectOption(8,'C','B')"><span class="opt-letter">C</span>gave</button>
+        <button class="option-btn" onclick="selectOption(8,'D','B')"><span class="opt-letter">D</span>difficult</button>
+      </div>
+      <div class="feedback" id="fb-8"></div>
+    </div>
+
+    <div class="q-card" id="qcard-9">
+      <div class="q-number">Question 10 of 40</div>
+      <div class="q-text">Which punctuation mark is used at the end of a question?</div>
+      <div class="options" id="opts-9">
+        <button class="option-btn" onclick="selectOption(9,'A','C')"><span class="opt-letter">A</span>Full stop ( . )</button>
+        <button class="option-btn" onclick="selectOption(9,'B','C')"><span class="opt-letter">B</span>Exclamation mark ( ! )</button>
+        <button class="option-btn" onclick="selectOption(9,'C','C')"><span class="opt-letter">C</span>Question mark ( ? )</button>
+        <button class="option-btn" onclick="selectOption(9,'D','C')"><span class="opt-letter">D</span>Comma ( , )</button>
+      </div>
+      <div class="feedback" id="fb-9"></div>
+    </div>
+
+    <div class="nav-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="showSection(1)">Next: Mathematics →</button>
+    </div>
+  </div>
+
+  <!-- MATH -->
+  <div class="section-block" id="section1">
+    <div class="section-header">
+      <div class="section-icon math">🔢</div>
+      <div><div class="section-title">Mathematics</div><div class="section-sub">Number · Operations · Problem Solving — 10 Questions</div></div>
+    </div>
+
+    <div class="q-card" id="qcard-10">
+      <div class="q-number">Question 11 of 40</div>
+      <div class="q-text">What is 347 + 258?</div>
+      <div class="options" id="opts-10">
+        <button class="option-btn" onclick="selectOption(10,'A','C')"><span class="opt-letter">A</span>595</button>
+        <button class="option-btn" onclick="selectOption(10,'B','C')"><span class="opt-letter">B</span>604</button>
+        <button class="option-btn" onclick="selectOption(10,'C','C')"><span class="opt-letter">C</span>605</button>
+        <button class="option-btn" onclick="selectOption(10,'D','C')"><span class="opt-letter">D</span>615</button>
+      </div>
+      <div class="feedback" id="fb-10"></div>
+    </div>
+
+    <div class="q-card" id="qcard-11">
+      <div class="q-number">Question 12 of 40</div>
+      <div class="q-text">What is 902 − 476?</div>
+      <div class="options" id="opts-11">
+        <button class="option-btn" onclick="selectOption(11,'A','B')"><span class="opt-letter">A</span>416</button>
+        <button class="option-btn" onclick="selectOption(11,'B','B')"><span class="opt-letter">B</span>426</button>
+        <button class="option-btn" onclick="selectOption(11,'C','B')"><span class="opt-letter">C</span>436</button>
+        <button class="option-btn" onclick="selectOption(11,'D','B')"><span class="opt-letter">D</span>446</button>
+      </div>
+      <div class="feedback" id="fb-11"></div>
+    </div>
+
+    <div class="q-card" id="qcard-12">
+      <div class="q-number">Question 13 of 40</div>
+      <div class="q-text">What is 8 × 7?</div>
+      <div class="options" id="opts-12">
+        <button class="option-btn" onclick="selectOption(12,'A','C')"><span class="opt-letter">A</span>54</button>
+        <button class="option-btn" onclick="selectOption(12,'B','C')"><span class="opt-letter">B</span>58</button>
+        <button class="option-btn" onclick="selectOption(12,'C','C')"><span class="opt-letter">C</span>56</button>
+        <button class="option-btn" onclick="selectOption(12,'D','C')"><span class="opt-letter">D</span>64</button>
+      </div>
+      <div class="feedback" id="fb-12"></div>
+    </div>
+
+    <div class="q-card" id="qcard-13">
+      <div class="q-number">Question 14 of 40</div>
+      <div class="q-text">What is 144 ÷ 12?</div>
+      <div class="options" id="opts-13">
+        <button class="option-btn" onclick="selectOption(13,'A','D')"><span class="opt-letter">A</span>10</button>
+        <button class="option-btn" onclick="selectOption(13,'B','D')"><span class="opt-letter">B</span>11</button>
+        <button class="option-btn" onclick="selectOption(13,'C','D')"><span class="opt-letter">C</span>13</button>
+        <button class="option-btn" onclick="selectOption(13,'D','D')"><span class="opt-letter">D</span>12</button>
+      </div>
+      <div class="feedback" id="fb-13"></div>
+    </div>
+
+    <div class="q-card" id="qcard-14">
+      <div class="q-number">Question 15 of 40</div>
+      <div class="q-text">Which fraction is equivalent to 1/2?</div>
+      <div class="options" id="opts-14">
+        <button class="option-btn" onclick="selectOption(14,'A','B')"><span class="opt-letter">A</span>2/6</button>
+        <button class="option-btn" onclick="selectOption(14,'B','B')"><span class="opt-letter">B</span>4/8</button>
+        <button class="option-btn" onclick="selectOption(14,'C','B')"><span class="opt-letter">C</span>3/8</button>
+        <button class="option-btn" onclick="selectOption(14,'D','B')"><span class="opt-letter">D</span>2/5</button>
+      </div>
+      <div class="feedback" id="fb-14"></div>
+    </div>
+
+    <div class="q-card" id="qcard-15">
+      <div class="q-number">Question 16 of 40</div>
+      <div class="q-text">A rectangle has a length of 9 cm and a width of 5 cm. What is its area?</div>
+      <div class="options" id="opts-15">
+        <button class="option-btn" onclick="selectOption(15,'A','B')"><span class="opt-letter">A</span>28 cm²</button>
+        <button class="option-btn" onclick="selectOption(15,'B','B')"><span class="opt-letter">B</span>45 cm²</button>
+        <button class="option-btn" onclick="selectOption(15,'C','B')"><span class="opt-letter">C</span>40 cm²</button>
+        <button class="option-btn" onclick="selectOption(15,'D','B')"><span class="opt-letter">D</span>50 cm²</button>
+      </div>
+      <div class="feedback" id="fb-15"></div>
+    </div>
+
+    <div class="q-card" id="qcard-16">
+      <div class="q-number">Question 17 of 40</div>
+      <div class="q-text">What is the value of the digit 7 in the number 3,745?</div>
+      <div class="options" id="opts-16">
+        <button class="option-btn" onclick="selectOption(16,'A','C')"><span class="opt-letter">A</span>7</button>
+        <button class="option-btn" onclick="selectOption(16,'B','C')"><span class="opt-letter">B</span>70</button>
+        <button class="option-btn" onclick="selectOption(16,'C','C')"><span class="opt-letter">C</span>700</button>
+        <button class="option-btn" onclick="selectOption(16,'D','C')"><span class="opt-letter">D</span>7,000</button>
+      </div>
+      <div class="feedback" id="fb-16"></div>
+    </div>
+
+    <div class="q-card" id="qcard-17">
+      <div class="q-number">Question 18 of 40</div>
+      <div class="q-text">Mia had $50. She bought a book for $12.50 and a pen for $3.25. How much money does she have left?</div>
+      <div class="options" id="opts-17">
+        <button class="option-btn" onclick="selectOption(17,'A','D')"><span class="opt-letter">A</span>$33.75</button>
+        <button class="option-btn" onclick="selectOption(17,'B','D')"><span class="opt-letter">B</span>$34.00</button>
+        <button class="option-btn" onclick="selectOption(17,'C','D')"><span class="opt-letter">C</span>$35.25</button>
+        <button class="option-btn" onclick="selectOption(17,'D','D')"><span class="opt-letter">D</span>$34.25</button>
+      </div>
+      <div class="feedback" id="fb-17"></div>
+    </div>
+
+    <div class="q-card" id="qcard-18">
+      <div class="q-number">Question 19 of 40</div>
+      <div class="q-text">Round 4,867 to the nearest hundred.</div>
+      <div class="options" id="opts-18">
+        <button class="option-btn" onclick="selectOption(18,'A','B')"><span class="opt-letter">A</span>4,800</button>
+        <button class="option-btn" onclick="selectOption(18,'B','B')"><span class="opt-letter">B</span>4,900</button>
+        <button class="option-btn" onclick="selectOption(18,'C','B')"><span class="opt-letter">C</span>5,000</button>
+        <button class="option-btn" onclick="selectOption(18,'D','B')"><span class="opt-letter">D</span>4,870</button>
+      </div>
+      <div class="feedback" id="fb-18"></div>
+    </div>
+
+    <div class="q-card" id="qcard-19">
+      <div class="q-number">Question 20 of 40</div>
+      <div class="q-text">A train travels at 60 km/h. How far does it travel in 3 hours?</div>
+      <div class="options" id="opts-19">
+        <button class="option-btn" onclick="selectOption(19,'A','C')"><span class="opt-letter">A</span>120 km</button>
+        <button class="option-btn" onclick="selectOption(19,'B','C')"><span class="opt-letter">B</span>150 km</button>
+        <button class="option-btn" onclick="selectOption(19,'C','C')"><span class="opt-letter">C</span>180 km</button>
+        <button class="option-btn" onclick="selectOption(19,'D','C')"><span class="opt-letter">D</span>200 km</button>
+      </div>
+      <div class="feedback" id="fb-19"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" onclick="showSection(0)">← English</button>
+      <button class="btn btn-primary" onclick="showSection(2)">Next: Science →</button>
+    </div>
+  </div>
+
+  <!-- SCIENCE -->
+  <div class="section-block" id="section2">
+    <div class="section-header">
+      <div class="section-icon science">🔬</div>
+      <div><div class="section-title">Science</div><div class="section-sub">Life · Earth · Physical Science — 10 Questions</div></div>
+    </div>
+
+    <div class="q-card" id="qcard-20">
+      <div class="q-number">Question 21 of 40</div>
+      <div class="q-text">What do plants need to make their own food through photosynthesis?</div>
+      <div class="options" id="opts-20">
+        <button class="option-btn" onclick="selectOption(20,'A','B')"><span class="opt-letter">A</span>Soil, water, and oxygen</button>
+        <button class="option-btn" onclick="selectOption(20,'B','B')"><span class="opt-letter">B</span>Sunlight, water, and carbon dioxide</button>
+        <button class="option-btn" onclick="selectOption(20,'C','B')"><span class="opt-letter">C</span>Sunlight, air, and minerals</button>
+        <button class="option-btn" onclick="selectOption(20,'D','B')"><span class="opt-letter">D</span>Water, oxygen, and sugar</button>
+      </div>
+      <div class="feedback" id="fb-20"></div>
+    </div>
+
+    <div class="q-card" id="qcard-21">
+      <div class="q-number">Question 22 of 40</div>
+      <div class="q-text">Which planet is closest to the Sun?</div>
+      <div class="options" id="opts-21">
+        <button class="option-btn" onclick="selectOption(21,'A','C')"><span class="opt-letter">A</span>Earth</button>
+        <button class="option-btn" onclick="selectOption(21,'B','C')"><span class="opt-letter">B</span>Venus</button>
+        <button class="option-btn" onclick="selectOption(21,'C','C')"><span class="opt-letter">C</span>Mercury</button>
+        <button class="option-btn" onclick="selectOption(21,'D','C')"><span class="opt-letter">D</span>Mars</button>
+      </div>
+      <div class="feedback" id="fb-21"></div>
+    </div>
+
+    <div class="q-card" id="qcard-22">
+      <div class="q-number">Question 23 of 40</div>
+      <div class="q-text">What is the boiling point of water?</div>
+      <div class="options" id="opts-22">
+        <button class="option-btn" onclick="selectOption(22,'A','C')"><span class="opt-letter">A</span>50°C</button>
+        <button class="option-btn" onclick="selectOption(22,'B','C')"><span class="opt-letter">B</span>90°C</button>
+        <button class="option-btn" onclick="selectOption(22,'C','C')"><span class="opt-letter">C</span>100°C</button>
+        <button class="option-btn" onclick="selectOption(22,'D','C')"><span class="opt-letter">D</span>120°C</button>
+      </div>
+      <div class="feedback" id="fb-22"></div>
+    </div>
+
+    <div class="q-card" id="qcard-23">
+      <div class="q-number">Question 24 of 40</div>
+      <div class="q-text">Which part of the plant absorbs water and minerals from the soil?</div>
+      <div class="options" id="opts-23">
+        <button class="option-btn" onclick="selectOption(23,'A','D')"><span class="opt-letter">A</span>Leaves</button>
+        <button class="option-btn" onclick="selectOption(23,'B','D')"><span class="opt-letter">B</span>Stem</button>
+        <button class="option-btn" onclick="selectOption(23,'C','D')"><span class="opt-letter">C</span>Flower</button>
+        <button class="option-btn" onclick="selectOption(23,'D','D')"><span class="opt-letter">D</span>Roots</button>
+      </div>
+      <div class="feedback" id="fb-23"></div>
+    </div>
+
+    <div class="q-card" id="qcard-24">
+      <div class="q-number">Question 25 of 40</div>
+      <div class="q-text">What are the three states of matter?</div>
+      <div class="options" id="opts-24">
+        <button class="option-btn" onclick="selectOption(24,'A','B')"><span class="opt-letter">A</span>Fire, water, earth</button>
+        <button class="option-btn" onclick="selectOption(24,'B','B')"><span class="opt-letter">B</span>Solid, liquid, gas</button>
+        <button class="option-btn" onclick="selectOption(24,'C','B')"><span class="opt-letter">C</span>Hard, soft, wet</button>
+        <button class="option-btn" onclick="selectOption(24,'D','B')"><span class="opt-letter">D</span>Cold, warm, hot</button>
+      </div>
+      <div class="feedback" id="fb-24"></div>
+    </div>
+
+    <div class="q-card" id="qcard-25">
+      <div class="q-number">Question 26 of 40</div>
+      <div class="q-text">What do we call animals that eat only plants?</div>
+      <div class="options" id="opts-25">
+        <button class="option-btn" onclick="selectOption(25,'A','C')"><span class="opt-letter">A</span>Carnivores</button>
+        <button class="option-btn" onclick="selectOption(25,'B','C')"><span class="opt-letter">B</span>Omnivores</button>
+        <button class="option-btn" onclick="selectOption(25,'C','C')"><span class="opt-letter">C</span>Herbivores</button>
+        <button class="option-btn" onclick="selectOption(25,'D','C')"><span class="opt-letter">D</span>Decomposers</button>
+      </div>
+      <div class="feedback" id="fb-25"></div>
+    </div>
+
+    <div class="q-card" id="qcard-26">
+      <div class="q-number">Question 27 of 40</div>
+      <div class="q-text">Which of the following is a renewable energy source?</div>
+      <div class="options" id="opts-26">
+        <button class="option-btn" onclick="selectOption(26,'A','D')"><span class="opt-letter">A</span>Coal</button>
+        <button class="option-btn" onclick="selectOption(26,'B','D')"><span class="opt-letter">B</span>Natural gas</button>
+        <button class="option-btn" onclick="selectOption(26,'C','D')"><span class="opt-letter">C</span>Oil</button>
+        <button class="option-btn" onclick="selectOption(26,'D','D')"><span class="opt-letter">D</span>Solar energy</button>
+      </div>
+      <div class="feedback" id="fb-26"></div>
+    </div>
+
+    <div class="q-card" id="qcard-27">
+      <div class="q-number">Question 28 of 40</div>
+      <div class="q-text">What causes day and night on Earth?</div>
+      <div class="options" id="opts-27">
+        <button class="option-btn" onclick="selectOption(27,'A','B')"><span class="opt-letter">A</span>The Earth moving around the Sun</button>
+        <button class="option-btn" onclick="selectOption(27,'B','B')"><span class="opt-letter">B</span>The Earth spinning on its axis</button>
+        <button class="option-btn" onclick="selectOption(27,'C','B')"><span class="opt-letter">C</span>The Moon blocking the Sun</button>
+        <button class="option-btn" onclick="selectOption(27,'D','B')"><span class="opt-letter">D</span>Clouds covering the Sun</button>
+      </div>
+      <div class="feedback" id="fb-27"></div>
+    </div>
+
+    <div class="q-card" id="qcard-28">
+      <div class="q-number">Question 29 of 40</div>
+      <div class="q-text">What is the main function of the heart?</div>
+      <div class="options" id="opts-28">
+        <button class="option-btn" onclick="selectOption(28,'A','C')"><span class="opt-letter">A</span>To digest food</button>
+        <button class="option-btn" onclick="selectOption(28,'B','C')"><span class="opt-letter">B</span>To breathe air</button>
+        <button class="option-btn" onclick="selectOption(28,'C','C')"><span class="opt-letter">C</span>To pump blood around the body</button>
+        <button class="option-btn" onclick="selectOption(28,'D','C')"><span class="opt-letter">D</span>To control movement</button>
+      </div>
+      <div class="feedback" id="fb-28"></div>
+    </div>
+
+    <div class="q-card" id="qcard-29">
+      <div class="q-number">Question 30 of 40</div>
+      <div class="q-text">Ice melting into water is an example of a change from ___.</div>
+      <div class="options" id="opts-29">
+        <button class="option-btn" onclick="selectOption(29,'A','A')"><span class="opt-letter">A</span>Solid to liquid</button>
+        <button class="option-btn" onclick="selectOption(29,'B','A')"><span class="opt-letter">B</span>Liquid to gas</button>
+        <button class="option-btn" onclick="selectOption(29,'C','A')"><span class="opt-letter">C</span>Gas to solid</button>
+        <button class="option-btn" onclick="selectOption(29,'D','A')"><span class="opt-letter">D</span>Liquid to solid</button>
+      </div>
+      <div class="feedback" id="fb-29"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" onclick="showSection(1)">← Math</button>
+      <button class="btn btn-primary" onclick="showSection(3)">Next: Critical Thinking →</button>
+    </div>
+  </div>
+
+  <!-- CRITICAL THINKING -->
+  <div class="section-block" id="section3">
+    <div class="section-header">
+      <div class="section-icon thinking">🧠</div>
+      <div><div class="section-title">Critical Thinking & General Knowledge</div><div class="section-sub">Logic · Reasoning · Leadership — 10 Questions</div></div>
+    </div>
+
+    <div class="q-card" id="qcard-30">
+      <div class="q-number">Question 31 of 40</div>
+      <div class="q-text">If all cats are animals, and Whiskers is a cat, then Whiskers is ___.</div>
+      <div class="options" id="opts-30">
+        <button class="option-btn" onclick="selectOption(30,'A','B')"><span class="opt-letter">A</span>A dog</button>
+        <button class="option-btn" onclick="selectOption(30,'B','B')"><span class="opt-letter">B</span>An animal</button>
+        <button class="option-btn" onclick="selectOption(30,'C','B')"><span class="opt-letter">C</span>A fish</button>
+        <button class="option-btn" onclick="selectOption(30,'D','B')"><span class="opt-letter">D</span>A bird</button>
+      </div>
+      <div class="feedback" id="fb-30"></div>
+    </div>
+
+    <div class="q-card" id="qcard-31">
+      <div class="q-number">Question 32 of 40</div>
+      <div class="q-text">Look at the pattern: 2, 4, 8, 16, ___. What comes next?</div>
+      <div class="options" id="opts-31">
+        <button class="option-btn" onclick="selectOption(31,'A','C')"><span class="opt-letter">A</span>20</button>
+        <button class="option-btn" onclick="selectOption(31,'B','C')"><span class="opt-letter">B</span>24</button>
+        <button class="option-btn" onclick="selectOption(31,'C','C')"><span class="opt-letter">C</span>32</button>
+        <button class="option-btn" onclick="selectOption(31,'D','C')"><span class="opt-letter">D</span>28</button>
+      </div>
+      <div class="feedback" id="fb-31"></div>
+    </div>
+
+    <div class="q-card" id="qcard-32">
+      <div class="q-number">Question 33 of 40</div>
+      <div class="q-text">Pen is to writing as scissors is to ___.</div>
+      <div class="options" id="opts-32">
+        <button class="option-btn" onclick="selectOption(32,'A','B')"><span class="opt-letter">A</span>Drawing</button>
+        <button class="option-btn" onclick="selectOption(32,'B','B')"><span class="opt-letter">B</span>Cutting</button>
+        <button class="option-btn" onclick="selectOption(32,'C','B')"><span class="opt-letter">C</span>Painting</button>
+        <button class="option-btn" onclick="selectOption(32,'D','B')"><span class="opt-letter">D</span>Gluing</button>
+      </div>
+      <div class="feedback" id="fb-32"></div>
+    </div>
+
+    <div class="q-card" id="qcard-33">
+      <div class="q-number">Question 34 of 40</div>
+      <div class="q-text">Tom is taller than Sam. Sam is taller than Leo. Who is the shortest?</div>
+      <div class="options" id="opts-33">
+        <button class="option-btn" onclick="selectOption(33,'A','C')"><span class="opt-letter">A</span>Tom</button>
+        <button class="option-btn" onclick="selectOption(33,'B','C')"><span class="opt-letter">B</span>Sam</button>
+        <button class="option-btn" onclick="selectOption(33,'C','C')"><span class="opt-letter">C</span>Leo</button>
+        <button class="option-btn" onclick="selectOption(33,'D','C')"><span class="opt-letter">D</span>They are the same height</button>
+      </div>
+      <div class="feedback" id="fb-33"></div>
+    </div>
+
+    <div class="q-card" id="qcard-34">
+      <div class="q-number">Question 35 of 40</div>
+      <div class="q-text">Which of the following does NOT belong with the others?</div>
+      <div class="options" id="opts-34">
+        <button class="option-btn" onclick="selectOption(34,'A','D')"><span class="opt-letter">A</span>Apple</button>
+        <button class="option-btn" onclick="selectOption(34,'B','D')"><span class="opt-letter">B</span>Mango</button>
+        <button class="option-btn" onclick="selectOption(34,'C','D')"><span class="opt-letter">C</span>Orange</button>
+        <button class="option-btn" onclick="selectOption(34,'D','D')"><span class="opt-letter">D</span>Carrot</button>
+      </div>
+      <div class="feedback" id="fb-34"></div>
+    </div>
+
+    <div class="q-card" id="qcard-35">
+      <div class="q-number">Question 36 of 40</div>
+      <div class="q-text">What is the capital city of Cambodia?</div>
+      <div class="options" id="opts-35">
+        <button class="option-btn" onclick="selectOption(35,'A','B')"><span class="opt-letter">A</span>Siem Reap</button>
+        <button class="option-btn" onclick="selectOption(35,'B','B')"><span class="opt-letter">B</span>Phnom Penh</button>
+        <button class="option-btn" onclick="selectOption(35,'C','B')"><span class="opt-letter">C</span>Battambang</button>
+        <button class="option-btn" onclick="selectOption(35,'D','B')"><span class="opt-letter">D</span>Kampot</button>
+      </div>
+      <div class="feedback" id="fb-35"></div>
+    </div>
+
+    <div class="q-card" id="qcard-36">
+      <div class="q-number">Question 37 of 40</div>
+      <div class="q-text">A good leader should MOST importantly be able to ___.</div>
+      <div class="options" id="opts-36">
+        <button class="option-btn" onclick="selectOption(36,'A','C')"><span class="opt-letter">A</span>Always win competitions</button>
+        <button class="option-btn" onclick="selectOption(36,'B','C')"><span class="opt-letter">B</span>Tell others what to do</button>
+        <button class="option-btn" onclick="selectOption(36,'C','C')"><span class="opt-letter">C</span>Listen, work with others, and solve problems</button>
+        <button class="option-btn" onclick="selectOption(36,'D','C')"><span class="opt-letter">D</span>Study harder than everyone else</button>
+      </div>
+      <div class="feedback" id="fb-36"></div>
+    </div>
+
+    <div class="q-card" id="qcard-37">
+      <div class="q-number">Question 38 of 40</div>
+      <div class="q-text">There are 5 red balls and 3 blue balls in a bag. What fraction of the balls are blue?</div>
+      <div class="options" id="opts-37">
+        <button class="option-btn" onclick="selectOption(37,'A','C')"><span class="opt-letter">A</span>3/5</button>
+        <button class="option-btn" onclick="selectOption(37,'B','C')"><span class="opt-letter">B</span>5/8</button>
+        <button class="option-btn" onclick="selectOption(37,'C','C')"><span class="opt-letter">C</span>3/8</button>
+        <button class="option-btn" onclick="selectOption(37,'D','C')"><span class="opt-letter">D</span>5/3</button>
+      </div>
+      <div class="feedback" id="fb-37"></div>
+    </div>
+
+    <div class="q-card" id="qcard-38">
+      <div class="q-number">Question 39 of 40</div>
+      <div class="q-text">Your friend made a mistake on a group project that caused the team to lose points. What should you do?</div>
+      <div class="options" id="opts-38">
+        <button class="option-btn" onclick="selectOption(38,'A','C')"><span class="opt-letter">A</span>Blame your friend in front of everyone</button>
+        <button class="option-btn" onclick="selectOption(38,'B','C')"><span class="opt-letter">B</span>Refuse to work with them again</button>
+        <button class="option-btn" onclick="selectOption(38,'C','C')"><span class="opt-letter">C</span>Support your friend and plan to do better next time</button>
+        <button class="option-btn" onclick="selectOption(38,'D','C')"><span class="opt-letter">D</span>Tell the teacher it was all their fault</button>
+      </div>
+      <div class="feedback" id="fb-38"></div>
+    </div>
+
+    <div class="q-card" id="qcard-39">
+      <div class="q-number">Question 40 of 40</div>
+      <div class="q-text">Which of the following is the BEST example of critical thinking?</div>
+      <div class="options" id="opts-39">
+        <button class="option-btn" onclick="selectOption(39,'A','C')"><span class="opt-letter">A</span>Copying answers from a classmate</button>
+        <button class="option-btn" onclick="selectOption(39,'B','C')"><span class="opt-letter">B</span>Memorizing facts without understanding them</button>
+        <button class="option-btn" onclick="selectOption(39,'C','C')"><span class="opt-letter">C</span>Asking "why" and finding evidence to support an answer</button>
+        <button class="option-btn" onclick="selectOption(39,'D','C')"><span class="opt-letter">D</span>Guessing without thinking</button>
+      </div>
+      <div class="feedback" id="fb-39"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" onclick="showSection(2)">← Science</button>
+      <button class="btn btn-gold" onclick="submitTest()" id="submitBtn">Submit Test ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results-screen">
+  <div class="score-circle">
+    <div class="score-num" id="finalScore">0</div>
+    <div class="score-label">out of 40</div>
+  </div>
+  <div class="results-title" id="resultsTitle">Well done!</div>
+  <div class="results-msg" id="resultsMsg"></div>
+  <div class="subject-scores">
+    <div class="subj-score-card"><div class="subj-name">📖 English</div><div class="subj-val" id="scoreEng">0/10</div></div>
+    <div class="subj-score-card"><div class="subj-name">🔢 Math</div><div class="subj-val" id="scoreMath">0/10</div></div>
+    <div class="subj-score-card"><div class="subj-name">🔬 Science</div><div class="subj-val" id="scoreSci">0/10</div></div>
+    <div class="subj-score-card"><div class="subj-name">🧠 Thinking</div><div class="subj-val" id="scoreThink">0/10</div></div>
+  </div>
+  <button class="btn btn-gold" onclick="resetTest()" style="font-size:15px;padding:13px 30px;">Try Again 🔄</button>
+</div>
+
+</main>
+
+<script>
+// Answers: [correct letter, section index]
+// Section: 0=Eng, 1=Math, 2=Sci, 3=Think
+const ANSWERS = [
+  ['B',0],['C',0],['B',0],['A',0],['C',0],
+  ['B',0],['D',0],['C',0],['B',0],['C',0],
+  ['C',1],['B',1],['C',1],['D',1],['B',1],
+  ['B',1],['C',1],['D',1],['B',1],['C',1],
+  ['B',2],['C',2],['C',2],['D',2],['B',2],
+  ['C',2],['D',2],['B',2],['C',2],['A',2],
+  ['B',3],['C',3],['B',3],['C',3],['D',3],
+  ['B',3],['C',3],['C',3],['C',3],['C',3],
+];
+
+const EXPLANATIONS = [
+  "The passage says scientists call it the 'lungs of the Earth' because it produces a huge amount of oxygen.",
+  "The passage defines deforestation as cutting down large areas of forest for farming and logging.",
+  "The passage states indigenous people have lived in the Amazon for thousands of years.",
+  "The passage discusses the importance of the Amazon and the threat of deforestation.",
+  "'Does' is correct for a third-person singular subject (she) in present tense.",
+  "'The children played happily' uses correct past tense. Other options have irregular verb errors.",
+  "'Enormous' means very large or huge in size.",
+  "'Courageous' means brave. Shy, frightened, and weak are opposites or unrelated.",
+  "'Teacher' is the noun (person) in the sentence.",
+  "A question mark (?) ends a question. Full stop ends a statement.",
+  "347 + 258 = 605. Check: 300+200=500, 47+58=105, total=605.",
+  "902 − 476 = 426. Check: 902−400=502, 502−76=426.",
+  "8 × 7 = 56. This is an important times table fact to memorize.",
+  "144 ÷ 12 = 12. Because 12 × 12 = 144.",
+  "4/8 = 1/2 when simplified (divide both by 4). 2/6=1/3, 3/8≠1/2, 2/5≠1/2.",
+  "Area = length × width = 9 × 5 = 45 cm².",
+  "In 3,745 the digit 7 is in the hundreds position, so its value is 700.",
+  "$50 − $12.50 − $3.25 = $34.25.",
+  "4,867 rounded to nearest hundred: look at tens digit (6 ≥ 5), round up → 4,900.",
+  "Distance = speed × time = 60 × 3 = 180 km.",
+  "Photosynthesis requires sunlight, water, and carbon dioxide to produce food (glucose).",
+  "Mercury is the closest planet to the Sun in our solar system.",
+  "Water boils at 100°C at standard atmospheric pressure.",
+  "Roots absorb water and minerals from the soil for the plant.",
+  "The three states of matter are solid, liquid, and gas.",
+  "Herbivores eat only plants. Carnivores eat meat. Omnivores eat both.",
+  "Solar energy comes from the Sun and is renewable. Coal, oil, and gas are fossil fuels.",
+  "Earth spinning on its axis (rotation) causes day and night, not its orbit around the Sun.",
+  "The heart's main function is to pump blood throughout the body.",
+  "Ice (solid) melting becomes water (liquid) — this is a change from solid to liquid.",
+  "If all cats are animals and Whiskers is a cat, then logically Whiskers must be an animal.",
+  "Each number is doubled: 2×2=4, 4×2=8, 8×2=16, 16×2=32.",
+  "A pen is used for writing; scissors are used for cutting — same tool-to-action relationship.",
+  "Tom > Sam > Leo in height, so Leo is the shortest.",
+  "Apple, mango, and orange are fruits. Carrot is a vegetable — it doesn't belong.",
+  "Phnom Penh is the capital city of Cambodia.",
+  "A good leader listens, collaborates, and solves problems together with their team.",
+  "Blue balls = 3, total balls = 3+5 = 8. Fraction = 3/8.",
+  "A good leader supports teammates and focuses on improvement, not blame.",
+  "Critical thinking means asking questions, analyzing, and finding evidence — not guessing or copying.",
+];
+
+let userAnswers = new Array(40).fill(null);
+let timerInterval;
+let secondsLeft = 3600;
+let testStarted = false;
+
+function startTest() {
+  document.getElementById('welcome-screen').style.display = 'none';
+  document.getElementById('test-screen').style.display = 'block';
+  testStarted = true;
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft <= 0) { clearInterval(timerInterval); submitTest(); return; }
+    const m = Math.floor(secondsLeft / 60).toString().padStart(2,'0');
+    const s = (secondsLeft % 60).toString().padStart(2,'0');
+    document.getElementById('timer').textContent = m + ':' + s;
+  }, 1000);
+}
+
+function showSection(idx) {
+  document.querySelectorAll('.section-block').forEach((b,i) => b.classList.toggle('visible', i===idx));
+  document.querySelectorAll('.tab-btn').forEach((t,i) => {
+    t.classList.remove('active');
+    if(i===idx) t.classList.add('active');
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function selectOption(qIdx, chosen, correct) {
+  if(userAnswers[qIdx] !== null) return; // already answered
+  userAnswers[qIdx] = chosen;
+
+  const opts = document.querySelectorAll(`#opts-${qIdx} .option-btn`);
+  const letters = ['A','B','C','D'];
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    if(letters[i] === correct) btn.classList.add('correct');
+    else if(letters[i] === chosen) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`fb-${qIdx}`);
+  const isCorrect = chosen === correct;
+  fb.textContent = (isCorrect ? '✅ Correct! ' : '❌ Not quite. ') + EXPLANATIONS[qIdx];
+  fb.className = 'feedback show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+
+  document.getElementById(`qcard-${qIdx}`).classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progressFill').style.width = (answered/40*100)+'%';
+  document.getElementById('progressLabel').textContent = answered + ' / 40 answered';
+
+  // Update tab done state
+  const secRanges = [[0,9],[10,19],[20,29],[30,39]];
+  secRanges.forEach((range, i) => {
+    const allDone = userAnswers.slice(range[0], range[1]+1).every(a => a !== null);
+    const tab = document.getElementById('tab'+i);
+    if(allDone && !tab.classList.contains('active')) tab.classList.add('done');
+  });
+}
+
+function submitTest() {
+  clearInterval(timerInterval);
+  let total=0, eng=0, math=0, sci=0, think=0;
+  userAnswers.forEach((ans, i) => {
+    if(ans === ANSWERS[i][0]) {
+      total++;
+      const sec = ANSWERS[i][1];
+      if(sec===0) eng++;
+      else if(sec===1) math++;
+      else if(sec===2) sci++;
+      else think++;
+    }
+  });
+
+  document.getElementById('test-screen').style.display = 'none';
+  document.getElementById('results-screen').style.display = 'block';
+  document.getElementById('finalScore').textContent = total;
+  document.getElementById('scoreEng').textContent = eng+'/10';
+  document.getElementById('scoreMath').textContent = math+'/10';
+  document.getElementById('scoreSci').textContent = sci+'/10';
+  document.getElementById('scoreThink').textContent = think+'/10';
+
+  const pct = total/40*100;
+  let title, msg;
+  if(pct >= 85) { title = '🌟 Excellent Work!'; msg = 'You are very well prepared for Grade 5 at AUPP Liger! Keep it up!'; }
+  else if(pct >= 70) { title = '👍 Good Job!'; msg = 'You did well! Review the questions you missed and practice a bit more.'; }
+  else if(pct >= 50) { title = '📚 Keep Practicing!'; msg = "You're on the right track. Focus on the subjects where you lost points."; }
+  else { title = '💪 Don\'t Give Up!'; msg = 'Review the materials and try again. Practice makes perfect!'; }
+
+  document.getElementById('resultsTitle').textContent = title;
+  document.getElementById('resultsMsg').textContent = msg;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function resetTest() {
+  userAnswers = new Array(40).fill(null);
+  secondsLeft = 3600;
+  document.getElementById('timer').textContent = '60:00';
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressLabel').textContent = '0 / 40 answered';
+
+  // Reset all question cards
+  for(let i=0;i<40;i++){
+    const opts = document.querySelectorAll(`#opts-${i} .option-btn`);
+    opts.forEach(btn => { btn.disabled=false; btn.className='option-btn'; });
+    const fb = document.getElementById(`fb-${i}`);
+    fb.className='feedback'; fb.textContent='';
+    document.getElementById(`qcard-${i}`).classList.remove('answered');
+  }
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('done'));
+
+  document.getElementById('results-screen').style.display='none';
+  document.getElementById('welcome-screen').style.display='block';
+  showSection(0);
+}
+</script>
+</body>
+</html>
